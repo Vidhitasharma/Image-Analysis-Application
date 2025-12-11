@@ -70,7 +70,7 @@ class BatchAnalysisResponse(BaseModel):
     failed: int
 
 # Helper functions
-def analyze_image_with_gemini(image_bytes: bytes, prompt: str, model_name: str = "gemini-2.5-flash") -> str:
+def analyze_image_with_gemini(image_bytes: bytes, prompt: str, model_name: str = "models/gemini-2.5-flash") -> str:
     """Analyze image using Gemini Vision API"""
     try:
         model = genai.GenerativeModel(model_name)
