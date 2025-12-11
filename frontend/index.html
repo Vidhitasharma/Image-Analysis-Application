@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Image Analysis - AI-Powered Vision</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🔮</span>
+                <h1>Gemini Vision AI</h1>
+            </div>
+            <nav class="nav">
+                <a href="#analyze" class="nav-link active">Analyze</a>
+                <a href="#" class="nav-link" id="aboutBtn">About</a>
+                <a href="/docs" class="nav-link" target="_blank">API Docs</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">AI-Powered Image Analysis</h2>
+                <p class="hero-subtitle">Extract text, identify objects, and understand your images with Google's Gemini
+                    Vision API</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Analysis Mode Selection -->
+            <div class="mode-selector">
+                <h3>Analysis Mode</h3>
+                <div class="mode-buttons">
+                    <button class="mode-btn active" data-mode="comprehensive">
+                        <span class="mode-icon">🎯</span>
+                        <span class="mode-name">Comprehensive</span>
+                        <span class="mode-desc">Full analysis + OCR + JSON</span>
+                    </button>
+                    <button class="mode-btn" data-mode="ocr">
+                        <span class="mode-icon">📝</span>
+                        <span class="mode-name">OCR</span>
+                        <span class="mode-desc">Text extraction only</span>
+                    </button>
+                    <button class="mode-btn" data-mode="description">
+                        <span class="mode-icon">💬</span>
+                        <span class="mode-name">Description</span>
+                        <span class="mode-desc">Natural language description</span>
+                    </button>
+                    <button class="mode-btn" data-mode="objects">
+                        <span class="mode-icon">🔍</span>
+                        <span class="mode-name">Objects</span>
+                        <span class="mode-desc">Object detection</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon">📸</div>
+                        <h3>Drop images here or click to upload</h3>
+                        <p>Supports: JPG, PNG, JPEG • Max 10 images</p>
+                        <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
+                        <button class="btn btn-primary" id="uploadBtn">Choose Files</button>
+                    </div>
+                </div>
+
+                <!-- Preview Section -->
+                <div class="preview-section" id="previewSection" style="display: none;">
+                    <div class="preview-header">
+                        <h3>Selected Images (<span id="imageCount">0</span>)</h3>
+                        <button class="btn btn-secondary" id="clearBtn">Clear All</button>
+                    </div>
+                    <div class="preview-grid" id="previewGrid"></div>
+                    <button class="btn btn-primary btn-large" id="analyzeBtn">
+                        <span class="btn-text">Analyze Images</span>
+                        <span class="btn-loader" style="display: none;">
+                            <span class="spinner"></span> Analyzing...
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h3>Analysis Results</h3>
+                    <button class="btn btn-secondary" id="downloadBtn">Download All</button>
+                </div>
+                <div class="results-grid" id="resultsGrid"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Powered by Google Gemini Vision API • Built with FastAPI & Modern Web Technologies</p>
+        </div>
+    </footer>
+
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeModal">&times;</span>
+            <h2>🔮 About Gemini Vision AI</h2>
+
+            <div class="about-section">
+                <h3>📖 Overview</h3>
+                <p>A modern, production-ready full-stack application for AI-powered image analysis using Google's Gemini
+                    Vision API. Transform your images into actionable insights with advanced computer vision
+                    capabilities.</p>
+            </div>
+
+            <div class="about-section">
+                <h3>✨ Key Features</h3>
+                <ul>
+                    <li><strong>Multiple Analysis Modes:</strong> Comprehensive, OCR, Description, and Object Detection
+                    </li>
+                    <li><strong>Batch Processing:</strong> Analyze up to 10 images simultaneously</li>
+                    <li><strong>Beautiful UI:</strong> Modern dark-mode interface with smooth animations</li>
+                    <li><strong>REST API:</strong> Full RESTful API for integration with other applications</li>
+                    <li><strong>Export Results:</strong> Download analysis results as JSON</li>
+                    <li><strong>Real-time Feedback:</strong> Live loading states and error handling</li>
+                </ul>
+            </div>
+
+            <div class="about-section">
+                <h3>🛠️ Technology Stack</h3>
+                <div class="tech-grid">
+                    <div class="tech-item">
+                        <strong>Backend:</strong> FastAPI, Python, Uvicorn
+                    </div>
+                    <div class="tech-item">
+                        <strong>AI:</strong> Google Gemini Vision API
+                    </div>
+                    <div class="tech-item">
+                        <strong>Frontend:</strong> Vanilla JavaScript, Modern CSS
+                    </div>
+                    <div class="tech-item">
+                        <strong>Deployment:</strong> Docker, Docker Compose
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-section">
+                <h3>🚀 Version</h3>
+                <p>v1.0.0 - Full-Stack Production Release</p>
+            </div>
+
+            <div class="about-section">
+                <h3>📄 License</h3>
+                <p>MIT License - Free for personal and commercial use</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
