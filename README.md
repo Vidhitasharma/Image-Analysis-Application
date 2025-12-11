@@ -2,10 +2,6 @@
 
 A modern, production-ready full-stack application for AI-powered image analysis using Google's Gemini Vision API. Features a beautiful dark-mode web interface, REST API backend, and Docker deployment support.
 
-![Tech Stack](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-
 ## ✨ Features
 
 ### 🎯 Analysis Modes
@@ -84,7 +80,6 @@ python backend/main.py
 5. **Access the application**
 - Web Interface: http://localhost:8000
 - API Documentation: http://localhost:8000/docs
-- Health Check: http://localhost:8000/api/health
 
 ### Method 2: Docker Deployment
 
