@@ -78,8 +78,11 @@ python backend/main.py
 ```
 
 5. **Access the application**
-- Web Interface: http://localhost:8000
-- API Documentation: http://localhost:8000/docs
+- Run the public access script:
+  ```bash
+  python make_public.py
+  ```
+- Open the URL provided in the terminal (e.g., `https://....serveo.net`)
 
 ### Method 2: Docker Deployment
 
@@ -89,7 +92,11 @@ docker-compose up --build
 ```
 
 2. **Access the application**
-- Web Interface: http://localhost:8000
+- Run the public access script:
+  ```bash
+  python make_public.py
+  ```
+- Open the URL provided in the terminal.
 
 3. **Stop the application**
 ```bash
